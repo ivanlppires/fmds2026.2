@@ -1,0 +1,15 @@
+{
+  "name": "aula14-exemplo",
+  "type": "module",
+  "scripts": {
+    "start": "node --watch server.js",
+    "start:comentarios": "node --watch server-comentarios.js",
+    "start:auto": "node --watch server-auto.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "swagger-autogen": "^2.23.7",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
