@@ -97,6 +97,55 @@ const documentacao = {
                     }
                 }
             },
+            post: {
+                summary: 'Adiciona um novo produto',
+                description: 'Adiciona um novo produto à lista de produtos',
+                requestBody: {
+                    required: true,
+                    content: {
+                        'application/json': {
+                            schema: {
+                                type: 'object',
+                                properties: {
+                                    nome: { type: 'string' },
+                                    preco: { type: 'number' }
+                                },
+                                required: ['nome', 'preco']
+                            }
+                        }
+                    }
+                },
+                responses: {
+                    '201': {
+                        description: 'Produto criado com sucesso',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    type: 'object',
+                                    properties: {
+                                        id: { type: 'number' },
+                                        nome: { type: 'string' },
+                                        preco: { type: 'number' }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    '400': {
+                        description: 'Requisição inválida',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    type: 'object',
+                                    properties: {
+                                        erro: { type: 'string' }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         },
         '/produtos/{id}': {
             get: {
@@ -143,9 +192,102 @@ const documentacao = {
                         }
                     }
                 }
+            },
+            put: {
+                summary: 'Edita os produtos',
+                description: 'Atualização de nome e preço dos produtos',
+                parameters: [
+                    {
+                        name: 'id',
+                        in: 'path',
+                        required: true,
+                        schema: {
+                            type: 'number'
+                        },
+                        description: 'ID do produto a ser buscado'
+                    }
+                ],
+                requestBody: {
+                    required: true,
+                    content: {
+                        'application/json': {
+                            schema: {
+                                type: 'object',
+                                properties: {
+                                    nome: { type: 'string' },
+                                    preco: { type: 'number' }
+                                },
+                                required: ['nome', 'preco']
+                            }
+                        }
+                    }
+                },
+                responses: {
+                    '201': {
+                        description: 'Produto alterado com sucesso',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    type: 'object',
+                                    properties: {
+                                        id: { type: 'number' },
+                                        nome: { type: 'string' },
+                                        preco: { type: 'number' }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    '400': {
+                        description: 'Requisição inválida',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    type: 'object',
+                                    properties: {
+                                        erro: { type: 'string' }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            delete: {
+                summary: 'Deleta um produto pelo ID',
+                description: 'Remove um produto específico pelo seu ID',
+                parameters: [
+                    {
+                        name: 'id',
+                        in: 'path',
+                        required: true,
+                        schema: {
+                            type: 'number'
+                        },
+                        description: 'ID do produto a ser removido'
+                    }
+                ],
+                responses: {
+                    '204': {
+                        description: 'Produto removido com sucesso'
+                    },
+                    '404': {
+                        description: 'Produto não encontrado',
+                        content: {
+                            'application/json': {
+                                schema: {
+                                    type: 'object',
+                                    properties: {
+                                        erro: { type: 'string' }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
-    },
+    }
 }
 
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(documentacao));
